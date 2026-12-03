@@ -58,6 +58,8 @@ mixin _$TaskModel {
   int? get nextTaskID => throw _privateConstructorUsedError;
   @HiveField(18)
   int? get previousTaskID => throw _privateConstructorUsedError;
+  @HiveField(19)
+  HiddenBriefingModel? get hiddenBriefing => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -89,7 +91,10 @@ abstract class $TaskModelCopyWith<$Res> {
       @HiveField(15) String? formalBriefing,
       @HiveField(16) List<UploadedFileModel> audios,
       @HiveField(17) int? nextTaskID,
-      @HiveField(18) int? previousTaskID});
+      @HiveField(18) int? previousTaskID,
+      @HiveField(19) HiddenBriefingModel? hiddenBriefing});
+
+  $HiddenBriefingModelCopyWith<$Res>? get hiddenBriefing;
 }
 
 /// @nodoc
@@ -124,6 +129,7 @@ class _$TaskModelCopyWithImpl<$Res, $Val extends TaskModel>
     Object? audios = null,
     Object? nextTaskID = freezed,
     Object? previousTaskID = freezed,
+    Object? hiddenBriefing = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -202,7 +208,23 @@ class _$TaskModelCopyWithImpl<$Res, $Val extends TaskModel>
           ? _value.previousTaskID
           : previousTaskID // ignore: cast_nullable_to_non_nullable
               as int?,
+      hiddenBriefing: freezed == hiddenBriefing
+          ? _value.hiddenBriefing
+          : hiddenBriefing // ignore: cast_nullable_to_non_nullable
+              as HiddenBriefingModel?,
     ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $HiddenBriefingModelCopyWith<$Res>? get hiddenBriefing {
+    if (_value.hiddenBriefing == null) {
+      return null;
+    }
+
+    return $HiddenBriefingModelCopyWith<$Res>(_value.hiddenBriefing!, (value) {
+      return _then(_value.copyWith(hiddenBriefing: value) as $Val);
+    });
   }
 }
 
@@ -233,7 +255,11 @@ abstract class _$$TaskModelImplCopyWith<$Res>
       @HiveField(15) String? formalBriefing,
       @HiveField(16) List<UploadedFileModel> audios,
       @HiveField(17) int? nextTaskID,
-      @HiveField(18) int? previousTaskID});
+      @HiveField(18) int? previousTaskID,
+      @HiveField(19) HiddenBriefingModel? hiddenBriefing});
+
+  @override
+  $HiddenBriefingModelCopyWith<$Res>? get hiddenBriefing;
 }
 
 /// @nodoc
@@ -266,6 +292,7 @@ class __$$TaskModelImplCopyWithImpl<$Res>
     Object? audios = null,
     Object? nextTaskID = freezed,
     Object? previousTaskID = freezed,
+    Object? hiddenBriefing = freezed,
   }) {
     return _then(_$TaskModelImpl(
       id: null == id
@@ -344,6 +371,10 @@ class __$$TaskModelImplCopyWithImpl<$Res>
           ? _value.previousTaskID
           : previousTaskID // ignore: cast_nullable_to_non_nullable
               as int?,
+      hiddenBriefing: freezed == hiddenBriefing
+          ? _value.hiddenBriefing
+          : hiddenBriefing // ignore: cast_nullable_to_non_nullable
+              as HiddenBriefingModel?,
     ));
   }
 }
@@ -371,7 +402,8 @@ class _$TaskModelImpl implements _TaskModel {
       @HiveField(15) this.formalBriefing = null,
       @HiveField(16) final List<UploadedFileModel> audios = const [],
       @HiveField(17) this.nextTaskID = null,
-      @HiveField(18) this.previousTaskID = null})
+      @HiveField(18) this.previousTaskID = null,
+      @HiveField(19) this.hiddenBriefing = null})
       : _previousTasksIDs = previousTasksIDs,
         _actions = actions,
         _conditions = conditions,
@@ -487,10 +519,14 @@ class _$TaskModelImpl implements _TaskModel {
   @JsonKey()
   @HiveField(18)
   final int? previousTaskID;
+  @override
+  @JsonKey()
+  @HiveField(19)
+  final HiddenBriefingModel? hiddenBriefing;
 
   @override
   String toString() {
-    return 'TaskModel(id: $id, name: $name, isEnding: $isEnding, serialNumber: $serialNumber, location: $location, enemyInfo: $enemyInfo, mainBriefing: $mainBriefing, alternativeBriefing: $alternativeBriefing, passCode: $passCode, previousTasksIDs: $previousTasksIDs, actions: $actions, conditions: $conditions, allConditionsRequired: $allConditionsRequired, images: $images, allowPassWithoutCode: $allowPassWithoutCode, formalBriefing: $formalBriefing, audios: $audios, nextTaskID: $nextTaskID, previousTaskID: $previousTaskID)';
+    return 'TaskModel(id: $id, name: $name, isEnding: $isEnding, serialNumber: $serialNumber, location: $location, enemyInfo: $enemyInfo, mainBriefing: $mainBriefing, alternativeBriefing: $alternativeBriefing, passCode: $passCode, previousTasksIDs: $previousTasksIDs, actions: $actions, conditions: $conditions, allConditionsRequired: $allConditionsRequired, images: $images, allowPassWithoutCode: $allowPassWithoutCode, formalBriefing: $formalBriefing, audios: $audios, nextTaskID: $nextTaskID, previousTaskID: $previousTaskID, hiddenBriefing: $hiddenBriefing)';
   }
 
   @override
@@ -530,7 +566,9 @@ class _$TaskModelImpl implements _TaskModel {
             (identical(other.nextTaskID, nextTaskID) ||
                 other.nextTaskID == nextTaskID) &&
             (identical(other.previousTaskID, previousTaskID) ||
-                other.previousTaskID == previousTaskID));
+                other.previousTaskID == previousTaskID) &&
+            (identical(other.hiddenBriefing, hiddenBriefing) ||
+                other.hiddenBriefing == hiddenBriefing));
   }
 
   @JsonKey(ignore: true)
@@ -555,7 +593,8 @@ class _$TaskModelImpl implements _TaskModel {
         formalBriefing,
         const DeepCollectionEquality().hash(_audios),
         nextTaskID,
-        previousTaskID
+        previousTaskID,
+        hiddenBriefing
       ]);
 
   @JsonKey(ignore: true)
@@ -574,25 +613,27 @@ class _$TaskModelImpl implements _TaskModel {
 
 abstract class _TaskModel implements TaskModel {
   const factory _TaskModel(
-      {@HiveField(0) required final int id,
-      @HiveField(1) final String? name,
-      @HiveField(2) final bool isEnding,
-      @HiveField(3) final String? serialNumber,
-      @HiveField(4) final String? location,
-      @HiveField(5) final String? enemyInfo,
-      @HiveField(6) final String? mainBriefing,
-      @HiveField(7) final String? alternativeBriefing,
-      @HiveField(8) final String? passCode,
-      @HiveField(9) final List<int> previousTasksIDs,
-      @HiveField(10) final List<ActionModel> actions,
-      @HiveField(11) final List<ConditionModel> conditions,
-      @HiveField(12) final bool allConditionsRequired,
-      @HiveField(13) final List<UploadedFileModel> images,
-      @HiveField(14) final bool allowPassWithoutCode,
-      @HiveField(15) final String? formalBriefing,
-      @HiveField(16) final List<UploadedFileModel> audios,
-      @HiveField(17) final int? nextTaskID,
-      @HiveField(18) final int? previousTaskID}) = _$TaskModelImpl;
+          {@HiveField(0) required final int id,
+          @HiveField(1) final String? name,
+          @HiveField(2) final bool isEnding,
+          @HiveField(3) final String? serialNumber,
+          @HiveField(4) final String? location,
+          @HiveField(5) final String? enemyInfo,
+          @HiveField(6) final String? mainBriefing,
+          @HiveField(7) final String? alternativeBriefing,
+          @HiveField(8) final String? passCode,
+          @HiveField(9) final List<int> previousTasksIDs,
+          @HiveField(10) final List<ActionModel> actions,
+          @HiveField(11) final List<ConditionModel> conditions,
+          @HiveField(12) final bool allConditionsRequired,
+          @HiveField(13) final List<UploadedFileModel> images,
+          @HiveField(14) final bool allowPassWithoutCode,
+          @HiveField(15) final String? formalBriefing,
+          @HiveField(16) final List<UploadedFileModel> audios,
+          @HiveField(17) final int? nextTaskID,
+          @HiveField(18) final int? previousTaskID,
+          @HiveField(19) final HiddenBriefingModel? hiddenBriefing}) =
+      _$TaskModelImpl;
 
   factory _TaskModel.fromJson(Map<String, dynamic> json) =
       _$TaskModelImpl.fromJson;
@@ -654,6 +695,9 @@ abstract class _TaskModel implements TaskModel {
   @override
   @HiveField(18)
   int? get previousTaskID;
+  @override
+  @HiveField(19)
+  HiddenBriefingModel? get hiddenBriefing;
   @override
   @JsonKey(ignore: true)
   _$$TaskModelImplCopyWith<_$TaskModelImpl> get copyWith =>

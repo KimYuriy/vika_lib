@@ -36,13 +36,14 @@ class TaskModelAdapter extends TypeAdapter<_$TaskModelImpl> {
       audios: (fields[16] as List).cast<UploadedFileModel>(),
       nextTaskID: fields[17] as int?,
       previousTaskID: fields[18] as int?,
+      hiddenBriefing: fields[19] as HiddenBriefingModel?,
     );
   }
 
   @override
   void write(BinaryWriter writer, _$TaskModelImpl obj) {
     writer
-      ..writeByte(19)
+      ..writeByte(20)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -71,6 +72,8 @@ class TaskModelAdapter extends TypeAdapter<_$TaskModelImpl> {
       ..write(obj.nextTaskID)
       ..writeByte(18)
       ..write(obj.previousTaskID)
+      ..writeByte(19)
+      ..write(obj.hiddenBriefing)
       ..writeByte(9)
       ..write(obj.previousTasksIDs)
       ..writeByte(10)
@@ -136,6 +139,10 @@ _$TaskModelImpl _$$TaskModelImplFromJson(Map<String, dynamic> json) =>
           const [],
       nextTaskID: (json['nextTaskID'] as num?)?.toInt() ?? null,
       previousTaskID: (json['previousTaskID'] as num?)?.toInt() ?? null,
+      hiddenBriefing: json['hiddenBriefing'] == null
+          ? null
+          : HiddenBriefingModel.fromJson(
+              json['hiddenBriefing'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$TaskModelImplToJson(_$TaskModelImpl instance) =>
@@ -159,4 +166,5 @@ Map<String, dynamic> _$$TaskModelImplToJson(_$TaskModelImpl instance) =>
       'audios': instance.audios,
       'nextTaskID': instance.nextTaskID,
       'previousTaskID': instance.previousTaskID,
+      'hiddenBriefing': instance.hiddenBriefing,
     };

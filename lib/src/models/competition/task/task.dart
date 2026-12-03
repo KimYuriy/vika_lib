@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hive/hive.dart';
 import 'package:vika_lib/src/models/competition/action/action.dart';
 import 'package:vika_lib/src/models/competition/condition/condition.dart';
+import 'package:vika_lib/src/models/competition/hidden_briefing/hidden_briefing.dart';
 import 'package:vika_lib/src/models/competition/uploaded_file/uploaded_file.dart';
 
 part 'task.freezed.dart';
@@ -31,6 +32,7 @@ class TaskModel with _$TaskModel {
     @HiveField(16) @Default([]) List<UploadedFileModel> audios,
     @HiveField(17) @Default(null) int? nextTaskID,
     @HiveField(18) @Default(null) int? previousTaskID,
+    @HiveField(19) @Default(null) HiddenBriefingModel? hiddenBriefing,
   }) = _TaskModel;
 
   factory TaskModel.fromJson(Map<String, dynamic> json) => _$TaskModelFromJson(json);
