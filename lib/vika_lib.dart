@@ -9,5 +9,5 @@ export 'src/models/competition/action/action.dart';
 export 'src/models/competition/condition/condition.dart';
 export 'src/models/competition/uploaded_file/uploaded_file.dart';
 export 'src/models/competition_min/competition_min.dart';
-export 'src/models/server_media/server_media.dart';
+export 'src/storage/competition_media_store.dart';
 export 'src/network/network_service.dart';

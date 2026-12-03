@@ -20,12 +20,11 @@ UploadedFileModel _$UploadedFileModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$UploadedFileModel {
-  @HiveField(0)
   int get id => throw _privateConstructorUsedError;
-  @HiveField(1)
   String get name => throw _privateConstructorUsedError;
-  @HiveField(2)
-  String get stringifiedUint8ListFile => throw _privateConstructorUsedError;
+  @JsonKey(name: 'stringifiedUint8ListFile')
+  String get legacyContent => throw _privateConstructorUsedError;
+  String get relativePath => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -40,9 +39,10 @@ abstract class $UploadedFileModelCopyWith<$Res> {
       _$UploadedFileModelCopyWithImpl<$Res, UploadedFileModel>;
   @useResult
   $Res call(
-      {@HiveField(0) int id,
-      @HiveField(1) String name,
-      @HiveField(2) String stringifiedUint8ListFile});
+      {int id,
+      String name,
+      @JsonKey(name: 'stringifiedUint8ListFile') String legacyContent,
+      String relativePath});
 }
 
 /// @nodoc
@@ -60,7 +60,8 @@ class _$UploadedFileModelCopyWithImpl<$Res, $Val extends UploadedFileModel>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? stringifiedUint8ListFile = null,
+    Object? legacyContent = null,
+    Object? relativePath = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -71,9 +72,13 @@ class _$UploadedFileModelCopyWithImpl<$Res, $Val extends UploadedFileModel>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      stringifiedUint8ListFile: null == stringifiedUint8ListFile
-          ? _value.stringifiedUint8ListFile
-          : stringifiedUint8ListFile // ignore: cast_nullable_to_non_nullable
+      legacyContent: null == legacyContent
+          ? _value.legacyContent
+          : legacyContent // ignore: cast_nullable_to_non_nullable
+              as String,
+      relativePath: null == relativePath
+          ? _value.relativePath
+          : relativePath // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
   }
@@ -88,9 +93,10 @@ abstract class _$$UploadedFileModelImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {@HiveField(0) int id,
-      @HiveField(1) String name,
-      @HiveField(2) String stringifiedUint8ListFile});
+      {int id,
+      String name,
+      @JsonKey(name: 'stringifiedUint8ListFile') String legacyContent,
+      String relativePath});
 }
 
 /// @nodoc
@@ -106,7 +112,8 @@ class __$$UploadedFileModelImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? stringifiedUint8ListFile = null,
+    Object? legacyContent = null,
+    Object? relativePath = null,
   }) {
     return _then(_$UploadedFileModelImpl(
       id: null == id
@@ -117,9 +124,13 @@ class __$$UploadedFileModelImplCopyWithImpl<$Res>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      stringifiedUint8ListFile: null == stringifiedUint8ListFile
-          ? _value.stringifiedUint8ListFile
-          : stringifiedUint8ListFile // ignore: cast_nullable_to_non_nullable
+      legacyContent: null == legacyContent
+          ? _value.legacyContent
+          : legacyContent // ignore: cast_nullable_to_non_nullable
+              as String,
+      relativePath: null == relativePath
+          ? _value.relativePath
+          : relativePath // ignore: cast_nullable_to_non_nullable
               as String,
     ));
   }
@@ -127,29 +138,30 @@ class __$$UploadedFileModelImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-@HiveType(typeId: 6, adapterName: "UploadedFileModelAdapter")
 class _$UploadedFileModelImpl implements _UploadedFileModel {
   const _$UploadedFileModelImpl(
-      {@HiveField(0) required this.id,
-      @HiveField(1) required this.name,
-      @HiveField(2) required this.stringifiedUint8ListFile});
+      {required this.id,
+      required this.name,
+      @JsonKey(name: 'stringifiedUint8ListFile') this.legacyContent = '',
+      this.relativePath = ''});
 
   factory _$UploadedFileModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$UploadedFileModelImplFromJson(json);
 
   @override
-  @HiveField(0)
   final int id;
   @override
-  @HiveField(1)
   final String name;
   @override
-  @HiveField(2)
-  final String stringifiedUint8ListFile;
+  @JsonKey(name: 'stringifiedUint8ListFile')
+  final String legacyContent;
+  @override
+  @JsonKey()
+  final String relativePath;
 
   @override
   String toString() {
-    return 'UploadedFileModel(id: $id, name: $name, stringifiedUint8ListFile: $stringifiedUint8ListFile)';
+    return 'UploadedFileModel(id: $id, name: $name, legacyContent: $legacyContent, relativePath: $relativePath)';
   }
 
   @override
@@ -159,15 +171,16 @@ class _$UploadedFileModelImpl implements _UploadedFileModel {
             other is _$UploadedFileModelImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(
-                    other.stringifiedUint8ListFile, stringifiedUint8ListFile) ||
-                other.stringifiedUint8ListFile == stringifiedUint8ListFile));
+            (identical(other.legacyContent, legacyContent) ||
+                other.legacyContent == legacyContent) &&
+            (identical(other.relativePath, relativePath) ||
+                other.relativePath == relativePath));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode =>
-      Object.hash(runtimeType, id, name, stringifiedUint8ListFile);
+      Object.hash(runtimeType, id, name, legacyContent, relativePath);
 
   @JsonKey(ignore: true)
   @override
@@ -186,23 +199,23 @@ class _$UploadedFileModelImpl implements _UploadedFileModel {
 
 abstract class _UploadedFileModel implements UploadedFileModel {
   const factory _UploadedFileModel(
-          {@HiveField(0) required final int id,
-          @HiveField(1) required final String name,
-          @HiveField(2) required final String stringifiedUint8ListFile}) =
-      _$UploadedFileModelImpl;
+      {required final int id,
+      required final String name,
+      @JsonKey(name: 'stringifiedUint8ListFile') final String legacyContent,
+      final String relativePath}) = _$UploadedFileModelImpl;
 
   factory _UploadedFileModel.fromJson(Map<String, dynamic> json) =
       _$UploadedFileModelImpl.fromJson;
 
   @override
-  @HiveField(0)
   int get id;
   @override
-  @HiveField(1)
   String get name;
   @override
-  @HiveField(2)
-  String get stringifiedUint8ListFile;
+  @JsonKey(name: 'stringifiedUint8ListFile')
+  String get legacyContent;
+  @override
+  String get relativePath;
   @override
   @JsonKey(ignore: true)
   _$$UploadedFileModelImplCopyWith<_$UploadedFileModelImpl> get copyWith =>

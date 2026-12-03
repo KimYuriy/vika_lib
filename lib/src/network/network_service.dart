@@ -1,102 +1,98 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
-import 'package:vika_lib/src/enums/file_type.dart';
 import 'package:vika_lib/src/models/competition/competition.dart';
 import 'package:vika_lib/src/models/competition_min/competition_min.dart';
-import 'package:vika_lib/src/models/download_media/download_media.dart';
-import 'package:vika_lib/src/models/server_media/server_media.dart';
+import 'package:vika_lib/src/storage/competition_media_store.dart';
 
 /// Класс для взаимодействия с сервером
 class NetworkService {
-  final _dio = Dio(BaseOptions(
-    baseUrl: "http://188.120.243.135/api",
-    receiveTimeout: const Duration(hours: 5)
-  ));
+  NetworkService({String baseUrl = 'http://127.0.0.1:8080'})
+      : _dio = Dio(BaseOptions(baseUrl: baseUrl));
 
-  /// Метод для загрузки "чистого" - без медиафайлов - файла соревнований на сервер
-  Future<void> uploadCompetition({ required CompetitionModel competition }) async {
+  final Dio _dio;
+
+  /// Заливает соревнование и его медиа одним запросом.
+  Future<void> uploadCompetition({
+    required CompetitionModel competition,
+    required CompetitionMediaStore media,
+  }) async {
     try {
-      final formData = {
-        'id': competition.id,
-        'name': competition.name,
-        'operation': jsonEncode(competition.toJson())
-      };
-      await _dio.post("/upload/operation", data: formData);
+      final stored = media.stripLegacy(competition);
+      final form = FormData();
+      form.fields.add(MapEntry('competition', jsonEncode(stored.toJson())));
+      for (final file in media.collect(stored)) {
+        form.files.add(MapEntry(
+          file.relativePath,
+          await MultipartFile.fromFile(
+            media.absolutePath(file),
+            filename: file.name,
+          ),
+        ));
+      }
+      await _dio.post('/competitions', data: form);
     } catch (e) {
-      throw Exception("Ошибка отправки соревнований: $e");
+      throw Exception('Ошибка отправки соревнований: $e');
     }
   }
 
-  /// Метод загрузки извлечённого медиафайла на сервер
-  Future<void> uploadMedia({ required int competitionID, required ServerMediaModel serverMedia, required FileTypeEnum fileType }) async {
-    try {
-      await _dio.post("/upload/operation/$competitionID/${fileType.value}", data: jsonEncode(serverMedia.toJson()));
-    } catch (e) {
-      throw Exception('Ошибка отправки медиафайла: $e');
-    }
-  }
-
-  /// Метод получения списка всех доступных на сервере соревнований
+  /// Список соревнований на сервере.
   Future<List<CompetitionMinModel>> getAllCompetitions() async {
     try {
-      final response = await _dio.get('/download/min-data');
-      final List data = jsonDecode(jsonEncode(response.data));
-      return data.map((json) => CompetitionMinModel.fromJson(json)).toList();
+      final response = await _dio.get('/competitions');
+      final List data = response.data as List;
+      return data.map((json) => CompetitionMinModel.fromJson(Map<String, dynamic>.from(json as Map))).toList();
     } catch (e) {
-      throw Exception("Ошибка выполнения запроса: $e");
+      throw Exception('Ошибка выполнения запроса: $e');
     }
   }
 
-  /// Метод загрузки "чистого" файла соревнований с сервера
-  Future<CompetitionModel> downloadCompetition({required int id}) async {
+  /// Скачивает соревнование и распаковывает его медиа в [media].
+  Future<CompetitionModel> downloadCompetition({
+    required int id,
+    required CompetitionMediaStore media,
+  }) async {
     try {
-      final response = await _dio.get('/download/$id');
-      return CompetitionModel.fromJson(json.decode(response.data["operation"]));
-    } catch (e) {
-      throw Exception("Ошибка скачивания соревнования: $e");
-    }
-  }
-
-  /// Метод загрузки медиафайлов соревнований с сервера
-  Future<List<DownloadMediaModel>> downloadMedia({required int competitionID, required int taskID, required FileTypeEnum fileType}) async {
-    try {
-      final response = await _dio.get(
-        '/download/$competitionID/$taskID/${fileType.value}',
-        options: Options(contentType: "text/plain")
+      final response = await _dio.get('/competitions/$id');
+      final competition = CompetitionModel.fromJson(Map<String, dynamic>.from(response.data as Map));
+      final archive = await _dio.get<List<int>>(
+        '/competitions/$id/media',
+        options: Options(responseType: ResponseType.bytes),
       );
-      final List data = response.data;
-      return data.map((media) => DownloadMediaModel.fromJson(jsonDecode(jsonEncode(media)))).toList();
+      await media.deleteCompetition(id);
+      await media.unpack(Uint8List.fromList(archive.data ?? []));
+      return competition;
     } catch (e) {
-      throw Exception('Ошибка скачивания ${fileType.value}: \nID класса: $competitionID\nID задания: $taskID\n$e');
+      throw Exception('Ошибка скачивания соревнования: $e');
     }
   }
 
-  /// Метод удаления файла соревнований и соответствующих медиафайлов с сервера
-  Future<void> deleteCompetition({ required int id }) async {
+  /// Удаляет соревнование и его медиа с сервера.
+  Future<void> deleteCompetition({required int id}) async {
     try {
-      await _dio.delete("/operation/delete/$id");
+      await _dio.delete('/competitions/$id');
     } catch (e) {
-      throw Exception("Ошибка удаления соревнования: $e");
+      throw Exception('Ошибка удаления соревнования: $e');
     }
   }
 
-  /// Метод удаления всех соревнований и медиафайлов с сервера
+  /// Удаляет все соревнования и медиа с сервера.
   Future<void> deleteAllCompetitions() async {
     try {
-      await _dio.delete('/operation/delete-all');
+      await _dio.delete('/competitions');
     } catch (e) {
-      throw Exception("Ошибка удаления всех соревнований");
+      throw Exception('Ошибка удаления всех соревнований');
     }
   }
 
-  /// Метод проверки наличия соревнования на сервере
-  Future<bool> isCompetitionSaved({ required int id }) async {
+  /// Проверяет, есть ли соревнование на сервере.
+  Future<bool> isCompetitionSaved({required int id}) async {
     try {
       final allCompetitions = await getAllCompetitions();
-      return allCompetitions.any((op) => op.id == id);
+      return allCompetitions.any((competition) => competition.id == id);
     } catch (e) {
-      throw Exception("Ошибка выполнения запроса: $e");
+      throw Exception('Ошибка выполнения запроса: $e');
     }
   }
 }
