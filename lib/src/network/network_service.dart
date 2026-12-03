@@ -8,7 +8,7 @@ import 'package:vika_lib/src/storage/competition_media_store.dart';
 
 /// Класс для взаимодействия с сервером
 class NetworkService {
-  NetworkService({String baseUrl = 'http://127.0.0.1:8080'})
+  NetworkService({String baseUrl = 'http://188.120.243.135:9090'})
       : _dio = Dio(BaseOptions(baseUrl: baseUrl));
 
   final Dio _dio;
